@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FPM.HAX</title>
+<style>
+body {
+  background:#0b1020;
+  color:white;
+  font-family:Arial;
+  text-align:center;
+  padding:30px 15px;
+}
+main {
+  max-width:450px;
+  margin:auto;
+  background:#172033;
+  padding:25px;
+  border-radius:15px;
+}
+h1 {color:#38bdf8;}
+button {
+  background:#38bdf8;
+  border:0;
+  padding:13px 20px;
+  border-radius:8px;
+  font-weight:bold;
+}
+#result {margin-top:20px;line-height:1.8;}
+</style>
+</head>
+<body>
+<main>
+<h1>FPM.HAX</h1>
+<h3>MY NETWORK INFORMATION</h3>
+
+<p>Halaman ini menampilkan informasi jaringan perangkat yang sedang kamu gunakan. Informasi tidak dikirim kepada pemilik halaman.</p>
+
+<button onclick="showIP()">TAMPILKAN IP SAYA</button>
+
+<div id="result"></div>
+
+<script>
+async function showIP() {
+  const box = document.getElementById("result");
+  box.textContent = "Memuat informasi...";
+
+  try {
+    const response = await fetch("https://ipapi.co/json/");
+    const data = await response.json();
+
+    box.innerHTML = `
+      <p>IP: ${data.ip || "Tidak tersedia"}</p>
+      <p>Negara: ${data.country_name || "Tidak tersedia"}</p>
+      <p>Kota perkiraan: ${data.city || "Tidak tersedia"}</p>
+      <p>ISP: ${data.org || "Tidak tersedia"}</p>
+    `;
+  } catch {
+    box.textContent = "Gagal mengambil informasi jaringan.";
+  }
+}
+</script>
+</main>
+</body>
+</html>
